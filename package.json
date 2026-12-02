@@ -1,0 +1,38 @@
+{
+  "name": "neon-dodge",
+  "version": "1.0.0",
+  "description": "Neon Dodge - juego arcade",
+  "main": "main.js",
+  "author": "Neon Dodge",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --mac dmg --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.neondodge.game",
+    "productName": "Neon Dodge",
+    "files": [
+      "index.html",
+      "main.js"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.games"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Game"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
