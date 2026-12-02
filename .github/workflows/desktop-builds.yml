@@ -27,18 +27,19 @@ jobs:
         with:
           node-version: 22
 
-      - run: npm install
+      - run: npm install --no-audit --no-fund
 
       - name: Build desktop app
-        shell: bash
-        run: |
-          if [ "${{ matrix.os }}" = "windows-latest" ]; then
-            npx electron-builder --win nsis
-          elif [ "${{ matrix.os }}" = "macos-latest" ]; then
-            npx electron-builder --mac dmg
-          else
-            npx electron-builder --linux AppImage
-          fi
+        if: matrix.os == 'windows-latest'
+        run: npx electron-builder --win nsis --publish never
+
+      - name: Build desktop app
+        if: matrix.os == 'macos-latest'
+        run: npx electron-builder --mac dmg --publish never
+
+      - name: Build desktop app
+        if: matrix.os == 'ubuntu-latest'
+        run: npx electron-builder --linux AppImage --publish never
 
       - name: Upload desktop installer
         uses: actions/upload-artifact@v4
